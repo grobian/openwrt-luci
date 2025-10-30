@@ -1245,6 +1245,29 @@ return view.extend({
 
 					o = ss.taboption('advanced', form.Flag, 'disassoc_low_ack', _('Disassociate On Low Acknowledgement'), _('Allow AP mode to disconnect STAs based on low ACK condition'));
 					o.default = o.enabled;
+
+					o = ss.taboption('advanced', form.Flag, 'bgscan_simple', _('Background Scanning'), _('Proactively scan for APs with better connectivity and reconnect if beneficial.'));
+					o.default = o.disabled
+					o.depends('mode', 'sta');
+					o.depends('mode', 'sta-wds');
+
+					o = ss.taboption('advanced', form.Value, 'bgscan_simple_short_itv', _('Scan Short Interval'), _('Interval at which to perform scan when current RSSI < threshold'));
+					o.optional    = true;
+					o.placeholder = 30;
+					o.datatype    = 'uinteger';
+					o.depends({'bgscan_simple': '1'});
+
+					o = ss.taboption('advanced', form.Value, 'bgscan_simple_long_itv', _('Scan Long Interval'), _('Interval at which to perform scan when current RSSI > threshold'));
+					o.optional    = true;
+					o.placeholder = 3600;
+					o.datatype    = 'uinteger';
+					o.depends({'bgscan_simple': '1'});
+
+					o = ss.taboption('advanced', form.Value, 'bgscan_simple_rssi_thd', _('Scan RSSI Treshold'));
+					o.optional    = true;
+					o.placeholder = -70;
+					o.datatype    = 'integer';
+					o.depends({'bgscan_simple': '1'});
 				}
 
 
